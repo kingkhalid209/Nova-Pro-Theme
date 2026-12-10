@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Merchant {
+  id                 String   @id @default(cuid())
+  sallaMerchantId    String   @unique
+  storeName          String?
+  storeDomain        String?
+  email              String?
+  accessToken        String
+  refreshToken       String?
+  tokenExpiresAt     DateTime?
+  subscriptionStatus String   @default("ACTIVE") // ACTIVE, TRIAL, EXPIRED, CANCELED
+  subscriptionPlan   String?
+  subscriptionEndsAt DateTime?
+  installedAt        DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  analyses           AnalysisReport[]
+  competitorLinks    CompetitorLink[]
+}
+
+model AnalysisReport {
+  id                 String   @id @default(cuid())
+  merchantId         String
+  merchant           Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  totalProducts      Int
+  totalCategories    Int
+  averagePrice       Float
+  minPrice           Float
+  maxPrice           Float
+  bestCategoryName   String?
+  bestCategoryScore  Float?
+  priceComparisons   String   // JSON string of price comparison items
+  categoryRankings   String   // JSON string of ranked categories with links
+  aiExplanation      String   // Full Arabic AI explanation
+  createdAt          DateTime @default(now())
+}
+
+model CompetitorLink {
+  id               String   @id @default(cuid())
+  merchantId       String
+  merchant         Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  productName      String
+  sallaProductId   String?
+  sallaProductUrl  String?
+  ourPrice         Float
+  competitorName   String
+  competitorUrl    String
+  competitorPrice  Float?
+  lastCheckedAt    DateTime?
+  createdAt        DateTime @default(now())
+}
