@@ -1,0 +1,14 @@
+<section class="container mx-auto px-4 py-10">
+    <div class="grid gap-5 md:grid-cols-2">
+        <a href="{{ component.banner_1_url | default('/categories') }}" class="nova-promo-card rounded-3xl p-8 text-white shadow-lg">
+            <span class="text-xs font-bold opacity-80">تقنية • ألعاب • إكسسوارات</span>
+            <h3 class="mt-2 text-2xl font-extrabold">{{ component.banner_1_title | default('عالم الألعاب والتقنية') }}</h3>
+            <span class="mt-4 inline-block text-sm font-bold underline">تسوق الآن ←</span>
+        </a>
+        <a href="{{ component.banner_2_url | default('/categories') }}" class="nova-promo-card-alt rounded-3xl p-8 text-white shadow-lg">
+            <span class="text-xs font-bold opacity-80">جمال • عناية • خدمات</span>
+            <h3 class="mt-2 text-2xl font-extrabold">{{ component.banner_2_title | default('العناية والمكياج الفاخر') }}</h3>
+            <span class="mt-4 inline-block text-sm font-bold underline">اكتشف المجموعة ←</span>
+        </a>
+    </div>
+</section>

@@ -1,0 +1,12 @@
+{
+  "common": {
+    "home": "Home",
+    "products": "Products",
+    "categories": "Categories",
+    "cart": "Cart",
+    "search_placeholder": "Search products, gaming, beauty, or services...",
+    "add_to_cart": "Add to Cart",
+    "view_all": "View All",
+    "currency": "SAR"
+  }
+}

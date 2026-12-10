@@ -1,0 +1,14 @@
+{% extends "layouts.master" %}
+{% block content %}
+<section class="container mx-auto px-4 py-10">
+    <h1 class="mb-6 text-2xl font-extrabold">الماركات التجارية</h1>
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
+        {% for brand in brands %}
+        <a href="{{ brand.url }}" class="nova-category-card rounded-2xl p-4 text-center">
+            <img src="{{ brand.logo }}" alt="{{ brand.name }}" class="mx-auto h-16 object-contain">
+            <div class="mt-2 text-sm font-bold">{{ brand.name }}</div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

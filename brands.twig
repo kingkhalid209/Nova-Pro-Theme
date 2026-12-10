@@ -1,0 +1,10 @@
+<section class="container mx-auto px-4 py-10">
+    <h2 class="mb-6 text-2xl font-extrabold">{{ component.section_title | default('شركاء النجاح والماركات') }}</h2>
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
+        {% for brand in component.brands %}
+        <a href="{{ brand.url }}" class="nova-category-card rounded-2xl p-4 text-center">
+            <img src="{{ brand.logo }}" alt="{{ brand.name }}" class="mx-auto h-12 object-contain">
+        </a>
+        {% endfor %}
+    </div>
+</section>

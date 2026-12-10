@@ -1,0 +1,23 @@
+{% if theme.settings.get('show_announcement_bar', true) %}
+<div class="nova-announcement-bar py-2 px-4 text-center text-xs font-semibold text-white">
+    <span>⚡ {{ theme.settings.get('announcement_text', 'شحن مجاني للطلبات فوق 199 ر.س • عروض حصرية لفترة محدودة') }}</span>
+</div>
+{% endif %}
+<header class="nova-header {{ theme.settings.get('header_is_sticky', true) ? 'sticky top-0 z-50' : '' }} border-b backdrop-blur-xl">
+    <div class="container mx-auto flex items-center justify-between gap-4 px-4 py-3.5">
+        <a href="{{ store.url }}" class="flex items-center gap-3">
+            {% if store.logo %}<img src="{{ store.logo }}" alt="{{ store.name }}" class="h-10 w-auto rounded-lg object-contain">{% endif %}
+            <span class="text-lg font-extrabold tracking-tight">{{ store.name }}</span>
+        </a>
+        <div class="hidden flex-1 max-w-xl md:block">
+            <salla-search placeholder="{{ trans('common.search_placeholder') }}"></salla-search>
+        </div>
+        <div class="flex items-center gap-3">
+            <salla-user-menu></salla-user-menu>
+            <salla-cart-summary></salla-cart-summary>
+        </div>
+    </div>
+    <nav class="border-t border-black/5">
+        <div class="container mx-auto px-4 py-2"><salla-menu></salla-menu></div>
+    </nav>
+</header>

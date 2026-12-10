@@ -1,0 +1,7 @@
+<section class="container mx-auto px-4 py-10">
+    <div class="mb-6 flex items-center justify-between">
+        <h2 class="text-2xl font-extrabold">{{ component.section_title | default('أحدث المقالات والنصائح') }}</h2>
+        <a href="/blog" class="text-sm font-bold text-[var(--nova-primary)] hover:underline">{{ trans('common.view_all') }}</a>
+    </div>
+    <salla-blog-posts limit="3"></salla-blog-posts>
+</section>

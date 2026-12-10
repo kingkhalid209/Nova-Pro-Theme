@@ -1,0 +1,14 @@
+<section class="container mx-auto px-4 py-12">
+    <div class="mb-7 flex items-center justify-between">
+        <h2 class="text-2xl font-extrabold">{{ component.section_title | default('تصفح حسب النشاط والقسم') }}</h2>
+        <a href="/categories" class="text-sm font-bold text-[var(--nova-primary)] hover:underline">{{ trans('common.view_all') }}</a>
+    </div>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {% for category in component.categories %}
+        <a href="{{ category.url }}" class="nova-category-card group rounded-2xl p-4 text-center transition hover:-translate-y-1">
+            {% if category.image %}<img src="{{ category.image }}" alt="{{ category.name }}" class="mx-auto mb-3 h-16 w-16 rounded-xl object-cover">{% endif %}
+            <div class="text-sm font-bold">{{ category.name }}</div>
+        </a>
+        {% endfor %}
+    </div>
+</section>

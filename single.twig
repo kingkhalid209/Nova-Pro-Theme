@@ -1,0 +1,8 @@
+{% extends "layouts.master" %}
+{% block content %}
+<article class="container mx-auto max-w-3xl px-4 py-12">
+    {% if post.image %}<img src="{{ post.image }}" alt="{{ post.title }}" class="mb-6 h-72 w-full rounded-3xl object-cover">{% endif %}
+    <h1 class="mb-4 text-3xl font-extrabold">{{ post.title }}</h1>
+    <div class="prose max-w-none leading-relaxed">{{ post.content | raw }}</div>
+</article>
+{% endblock %}

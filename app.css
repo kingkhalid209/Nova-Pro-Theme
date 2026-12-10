@@ -1,0 +1,12 @@
+/* Nova Pro Commercial Salla Theme - Production Styles */
+:root { --nova-primary: #6366f1; }
+body.nova-body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; color: #0f172a; margin: 0; }
+html[data-niche="gaming"] body.nova-body { background-color: #090d16; color: #f8fafc; }
+html[data-niche="beauty"] body.nova-body { background-color: #fff9fb; color: #2d1b24; }
+html[data-niche="services"] body.nova-body { background-color: #f4f7fb; color: #0f172a; }
+.nova-announcement-bar { background: linear-gradient(90deg, var(--nova-primary), #ec4899); }
+.nova-btn-primary { background: linear-gradient(135deg, var(--nova-primary), #4f46e5); }
+.nova-promo-card { background: linear-gradient(135deg, #0f172a, #4f46e5); }
+.nova-promo-card-alt { background: linear-gradient(135deg, #be185d, #ec4899); }
+.nova-category-card, .nova-product-card, .nova-feature-card { background: rgba(255,255,255,0.92); border: 1px solid rgba(15,23,42,0.08); }
+html[data-niche="gaming"] .nova-category-card, html[data-niche="gaming"] .nova-product-card, html[data-niche="gaming"] .nova-feature-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }

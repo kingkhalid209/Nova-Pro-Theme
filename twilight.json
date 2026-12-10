@@ -1,0 +1,294 @@
+{
+  "name": {
+    "ar": "نوفا برو الشامل - Nova Pro",
+    "en": "Nova Pro Universal"
+  },
+  "version": "1.0.0",
+  "repo_url": "https://github.com/your-username/salla-nova-pro-theme",
+  "support_url": "https://your-support-site.com",
+  "author_email": "support@your-app-domain.com",
+  "features": [
+    "component-announcement-bar",
+    "component-hero-banner",
+    "component-categories-showcase",
+    "component-featured-products",
+    "component-promo-banners",
+    "component-store-features",
+    "component-testimonials",
+    "component-brands",
+    "component-blog",
+    "breadcrumb",
+    "filters",
+    "component-product-card"
+  ],
+  "settings": [
+    {
+      "type": "string",
+      "id": "niche_preset",
+      "format": "dropdown-list",
+      "label": "نمط وهوية النشاط (Preset)",
+      "options": [
+        {
+          "label": "النمط الشامل العصري (Universal)",
+          "value": "universal"
+        },
+        {
+          "label": "التقنية والألعاب (Tech & Gaming)",
+          "value": "gaming"
+        },
+        {
+          "label": "المكياج والجمال (Beauty & Makeup)",
+          "value": "beauty"
+        },
+        {
+          "label": "الخدمات الرقمية والأعمال (Services)",
+          "value": "services"
+        }
+      ],
+      "selected": "universal"
+    },
+    {
+      "type": "boolean",
+      "id": "show_announcement_bar",
+      "format": "switch",
+      "label": "تفعيل الشريط الإعلاني العلوي",
+      "selected": true
+    },
+    {
+      "type": "string",
+      "id": "announcement_text",
+      "format": "text",
+      "label": "نص الشريط الإعلاني",
+      "value": "شحن مجاني للطلبات فوق 199 ر.س • عروض حصرية لفترة محدودة"
+    },
+    {
+      "type": "boolean",
+      "id": "header_is_sticky",
+      "format": "switch",
+      "label": "تثبيت الهيدر عند التمرير",
+      "selected": true
+    },
+    {
+      "type": "string",
+      "id": "primary_color",
+      "format": "color",
+      "label": "اللون الأساسي للمتجر",
+      "value": "#6366f1"
+    },
+    {
+      "type": "string",
+      "id": "placeholder",
+      "format": "hidden",
+      "value": "images/placeholder.png"
+    }
+  ],
+  "components": [
+    {
+      "key": "nova-hero-banner",
+      "title": "البانر الرئيسي الاحترافي",
+      "icon": "sicon-image-carousel",
+      "path": "home.hero-banner",
+      "fields": [
+        {
+          "id": "badge_text",
+          "type": "string",
+          "format": "text",
+          "label": "شارة الترحيب",
+          "value": "جديد الموسم 2026"
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان الرئيسي",
+          "value": "تجربة تسوق مستقبلية لكل احتياجاتك"
+        },
+        {
+          "id": "subtitle",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف المختصر",
+          "value": "منتجات أصلية، خدمات احترافية، وأحدث إصدارات التقنية والجمال في مكان واحد."
+        },
+        {
+          "id": "cta_text",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "value": "تصفح المنتجات الآن"
+        },
+        {
+          "id": "cta_url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "value": "/products"
+        },
+        {
+          "id": "image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة البانر"
+        }
+      ]
+    },
+    {
+      "key": "nova-categories",
+      "title": "أقسام المتجر (تقنية، ألعاب، جمال، خدمات)",
+      "icon": "sicon-layout-grid",
+      "path": "home.categories-showcase",
+      "fields": [
+        {
+          "id": "section_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "تصفح حسب النشاط والقسم"
+        },
+        {
+          "id": "categories",
+          "type": "items",
+          "format": "category",
+          "label": "الأقسام المختارة"
+        }
+      ]
+    },
+    {
+      "key": "nova-featured-products",
+      "title": "شبكة المنتجات المميزة",
+      "icon": "sicon-shopping-bag",
+      "path": "home.featured-products",
+      "fields": [
+        {
+          "id": "section_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "الأكثر مبيعاً وتميزاً"
+        },
+        {
+          "id": "products",
+          "type": "items",
+          "format": "product",
+          "label": "المنتجات"
+        }
+      ]
+    },
+    {
+      "key": "nova-promo-banners",
+      "title": "بانرات العروض المتعددة",
+      "icon": "sicon-megaphone",
+      "path": "home.promo-banners",
+      "fields": [
+        {
+          "id": "banner_1_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان البانر الأول",
+          "value": "عالم الألعاب والتقنية"
+        },
+        {
+          "id": "banner_1_url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط البانر الأول",
+          "value": "/categories"
+        },
+        {
+          "id": "banner_2_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان البانر الثاني",
+          "value": "العناية والمكياج الفاخر"
+        },
+        {
+          "id": "banner_2_url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط البانر الثاني",
+          "value": "/categories"
+        }
+      ]
+    },
+    {
+      "key": "nova-store-features",
+      "title": "مميزات المتجر والثقة",
+      "icon": "sicon-star",
+      "path": "home.store-features",
+      "fields": [
+        {
+          "id": "feature_1",
+          "type": "string",
+          "format": "text",
+          "label": "الميزة الأولى",
+          "value": "شحن سريع لجميع المناطق"
+        },
+        {
+          "id": "feature_2",
+          "type": "string",
+          "format": "text",
+          "label": "الميزة الثانية",
+          "value": "دفع آمن وميسّر (مدى، أبل باي، تمارا)"
+        },
+        {
+          "id": "feature_3",
+          "type": "string",
+          "format": "text",
+          "label": "الميزة الثالثة",
+          "value": "دعم فني متواصل على مدار الساعة"
+        }
+      ]
+    },
+    {
+      "key": "nova-testimonials",
+      "title": "آراء عملاء مخصصة",
+      "icon": "sicon-chat-bubble",
+      "path": "home.custom-testimonials",
+      "fields": [
+        {
+          "id": "section_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "ماذا يقول عملاؤنا؟"
+        }
+      ]
+    },
+    {
+      "key": "nova-brands",
+      "title": "الماركات التجارية",
+      "icon": "sicon-award",
+      "path": "home.brands",
+      "fields": [
+        {
+          "id": "section_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "شركاء النجاح والماركات"
+        },
+        {
+          "id": "brands",
+          "type": "items",
+          "format": "brand",
+          "label": "الماركات"
+        }
+      ]
+    },
+    {
+      "key": "nova-blog",
+      "title": "المدونة والمقالات",
+      "icon": "sicon-newspaper",
+      "path": "home.blog",
+      "fields": [
+        {
+          "id": "section_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "أحدث المقالات والنصائح"
+        }
+      ]
+    }
+  ]
+}
